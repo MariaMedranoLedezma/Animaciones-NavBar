@@ -1,0 +1,258 @@
+{
+    "LandingPage": {
+        "title": "Hola mundo"
+    },
+    "Login": {
+        "Information_block": {
+            "button_back_label": "Regresar",
+            "greeting_label": "¡Hola!",
+            "title_label": "Bienvenido a la Academia",
+            "messages": {
+                "label_1": "Transforma tu futuro con nosotros.",
+                "label_2": "Accede a cursos actualizados y guiados por expertos.",
+                "label_3": "Comienza tu camino hacia el crecimiento profesional.",
+                "label_4": "¡Tu futuro comienza aquí!"
+            }
+        },
+        "Form_block": {
+            "labels": {
+                "register_label": "Regístrate",
+                "question_label": "¿No tienes una cuenta?",
+                "forgot_password_label": "¿Olvidaste tu contraseña?",
+                "button_login_label": "Iniciar sesión",
+                "loading_login_label": "Iniciando sesión ...",
+                "option_label": "O continúa con",
+                "remember_me_label": "Recuérdame"
+            },
+            "inputs": {
+                "email": {
+                    "label": "Correo electrónico ",
+                    "placeholder": "Ingresa tu correo electrónico"
+                },
+                "password": {
+                    "label": "Contraseña ",
+                    "placeholder": "Ingresa tu contraseña"
+                }
+            }
+        },
+        "Validation": {
+            "email": {
+                "email_invalid": "Correo electrónico inválido.",
+                "email_required": "Correo electrónico obligatorio.",
+                "email_length": "Máximo 255 caracteres."
+            },
+            "password": {
+                "password_required": "Contraseña obligatoria.",
+                "password_length": "Mínimo 8 caracteres."
+            },
+            "toast": {
+                "success_message": "¡Inicio de sesion completado!",
+                "success_description": "Redirigiendo al Dashboard...",
+                "error_message": "¡Hubo un error al iniciar sesión!",
+                "error_description": "Vuelva a intentarlo más tarde."
+            }
+        }
+    },
+    "Register": {
+        "Information_block": {
+            "button_back_label": "Regresar",
+            "greeting_label": "¡Bienvenido!",
+            "title_label": "Únete a la Academia",
+            "message": {
+                "label_1": "Da el primer paso en tu formación.",
+                "label_2": "Conéctate a nuevas oportunidades de aprendizaje.",
+                "label_3": "Aprende, crece y transforma tu futuro profesional.",
+                "label_4": "¡Tu futuro comienza aquí!"
+            }
+        },
+        "Form_block": {
+            "labels": {
+                "login_label": "Inicia sesión",
+                "question_label": "¿Ya tienes una cuenta?"
+            },
+            "inputs": {
+                "name": {
+                    "label": "Nombres",
+                    "placeholder": "Ingresa tu nombre"
+                },
+                "surname": {
+                    "label": "Apellidos",
+                    "placeholder": "Ingresa tu apellido"
+                },
+                "email": {
+                    "label": "Correo electrónico",
+                    "placeholder": "Ingresa tu correo electrónico"
+                },
+                "phone": {
+                    "label": "Teléfono",
+                    "placeholder": "Ingresa tu número de teléfono"
+                },
+                "dof": {
+                    "label": "Fecha de nacimiento",
+                    "placeholder": "Selecciona una fecha"
+                },
+                "country": {
+                    "label": "País",
+                    "placeholder": "Selecciona tu país",
+                    "placeholder_state": "Selecciona tu estado",
+                    "nationality_invalid": "Debe seleccionar un país."
+                },
+                "password": {
+                    "label": "Contraseña",
+                    "placeholder": "Ingresa tu contraseña"
+                },
+                "confirm_password": {
+                    "label": "Confirmar contraseña",
+                    "placeholder": "Confirma tu contraseña"
+                },
+                "terms": {
+                    "label": "Acepto los",
+                    "terms_link": "Términos del Servicio",
+                    "and": "y",
+                    "privacy_link": "Política de Privacidad."
+                },
+                "button_register_label": "Registrarse",
+                "loading_register_label": "Registrando ...",
+                "option_label": "O continúa con"
+            }
+        },
+        "Validation": {
+            "name": {
+                "name_required": "Campo obligatorio.",
+                "name_min_length": "Debe tener al menos 2 caracteres.",
+                "name_max_length": "Debe tener menos de 30 caracteres.",
+                "name_invalid": "Solo puede contener letras y espacios."
+            },
+            "surname": {
+                "surname_required": "Campo obligatorio.",
+                "surname_min_length": "Debe tener al menos 2 caracteres.",
+                "surname_max_length": "Debe tener menos de 30 caracteres.",
+                "surname_invalid": "Solo puede contener letras y espacios."
+            },
+            "phone": {
+                "phone_required": "Campo obligatorio.",
+                "phone_min_length": "Debe contener al menos 9 digitos.",
+                "phone_max_length": "Debe tener menos de 20 digitos.",
+                "phone_invalid": "Solo puede contener números."
+            },
+            "email": {
+                "email_required": "Campo obligatorio.",
+                "email_min_length": "Debe tener al menos 2 caracteres.",
+                "email_length": "Debe tener maximo 255 caracteres.",
+                "email_invalid": "Correo electrónico inválido."
+            },
+            "dof": {
+                "date_invalid": "Fecha inválida.",
+                "date_future": "La fecha no puede ser futura.",
+                "age_limit": "Debe ser mayor de 12 años."
+            },
+            "nationality": {
+                "nationality_required": "El país es obligatorio.",
+                "nationality_invalid": "Debe seleccionar un país."
+            },
+            "password": {
+                "password_required": "La contraseña es obligatoria.",
+                "password_minus": "Debe tener al menos una letra minúscula.",
+                "password_mayus": "Debe tener al menos una letra mayúscula.",
+                "password_number": "Debe tener al menos un número.",
+                "password_special": "Debe tener al menos un carácter especial.",
+                "password_length": "Debe tener al menos 8 caracteres.",
+                "password_mismatch": "Las contraseñas no coinciden."
+            },
+            "terms": {
+                "terms_required": "Debe aceptar los Términos del Servicio y Política de Privacidad para continuar.",
+                "terms_invalid": "Campo obligatorio."
+            },
+            "toast": {
+                "success_message": "¡Registro completado!",
+                "success_description": "Enviando correo de verificación...",
+                "error_message": "¡Hubo un error al crear la cuenta!",
+                "error_description": "Vuelva a intentarlo más tarde."
+            }
+        }
+    },
+    "VerifyEmail": {
+        "labels": {
+            "title": "Verifica tu correo electrónico",
+            "message": "Se envió un correo electrónico de verificación a su bandeja de entrada.",
+            "resend": {
+                "label": "¿No recibiste el correo?",
+                "button": "Reenviar correo de verificación",
+                "loading": "Reenviando ..."
+            }
+        },
+        "toast": {
+            "success_message": "¡Correo de verificación reenviado!",
+            "success_description": "Revise su bandeja de entrada.",
+            "error_message": "¡No se pudo reenviar el correo de verificación!",
+            "error_description": "Vuelva a intentarlo más tarde."
+        }
+    },
+    "EmailVerified": {
+        "title": "¡Email verificado!",
+        "message": "Tu email ha sido verificado exitosamente.",
+        "button_label": "Ir al panel principal"
+    },
+    "ForgotPassword": {
+        "Form_block": {
+            "labels": {
+                "title": "Olvidé mi contraseña",
+                "message": "Ingresa tu dirección de correo electrónico.",
+                "button_label": "Enviar enlace de reseteo",
+                "loading_label": "Enviando enlace de reseteo ..."
+            },
+            "inputs": {
+                "email": {
+                    "label": "Correo electrónico",
+                    "placeholder": "Ingresa tu correo electrónico"
+                }
+            }
+        },
+        "Validation": {
+            "email": {
+                "email_required": "Campo obligatorio.",
+                "email_length": "Debe tener maximo 255 caracteres.",
+                "email_invalid": "Correo electrónico inválido."
+            },
+            "toast": {
+                "success_message": "Si existe una cuenta para este correo electrónico, le hemos enviado un enlace para restablecer la contraseña.",
+                "success_description": "Revise su bandeja de entrada."
+            }
+        }
+    },
+    "ResetPassword": {
+        "Form_block": {
+            "labels": {
+                "title": "Restablecer contraseña",
+                "message": "A continuación ingresa tu nueva contraseña.",
+                "button_label": "Restablecer contraseña",
+                "loading_label": "Restableciendo contraseña ..."
+            },
+            "inputs": {
+                "password": {
+                    "label": "Nueva contraseña",
+                    "placeholder": "Ingresa tu contraseña"
+                },
+                "repeat_password": {
+                    "label": "Confirmar contraseña",
+                    "placeholder": "Confirma tu contraseña"
+                }
+            }
+        },
+        "Validation": {
+            "password": {
+                "password_required": "La contraseña es obligatoria.",
+                "password_minus": "Debe tener al menos una letra minúscula.",
+                "password_mayus": "Debe tener al menos una letra mayúscula.",
+                "password_number": "Debe tener al menos un número.",
+                "password_special": "Debe tener al menos un carácter especial.",
+                "password_length": "Debe tener al menos 8 caracteres.",
+                "password_mismatch": "Las contraseñas no coinciden."
+            },
+            "toast": {
+                "success_message": "¡La contraseña ha sido restablecida!",
+                "success_description": "Ahora puedes iniciar sesión."
+            }
+        }
+    }
+}

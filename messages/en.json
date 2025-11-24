@@ -1,0 +1,257 @@
+{
+    "LandingPage": {
+        "title": "Hello world"
+    },
+    "Login": {
+        "Information_block": {
+            "button_back_label": "Return",
+            "greeting_label": "Hello!",
+            "title_label": "Welcome to the Academy",
+            "messages": {
+                "label_1": "Transform your future with us.",
+                "label_2": "Access updated courses guided by experts.",
+                "label_3": "Start your journey towards professional growth.",
+                "label_4": "Your future starts here!"
+            }
+        },
+        "Form_block": {
+            "labels": {
+                "register_label": "Sign Up",
+                "question_label": "Don't have an account?",
+                "forgot_password_label": "Forgot your password?",
+                "button_login_label": "Log In",
+                "loading_login_label": "Logging in ...",
+                "option_label": "Or continue with",
+                "remember_me_label": "Remember me"
+            },
+            "inputs": {
+                "email": {
+                    "label": "Email",
+                    "placeholder": "Enter your email address"
+                },
+                "password": {
+                    "label": "Password",
+                    "placeholder": "Enter your password"
+                }
+            }
+        },
+        "Validation": {
+            "email": {
+                "email_invalid": "Invalid email.",
+                "email_required": "Email is required.",
+                "email_length": "Maximum 255 characters."
+            },
+            "password": {
+                "password_required": "Password is required.",
+                "password_length": "Minimum 8 characters."
+            },
+            "toast": {
+                "success_message": "Login completed!",
+                "success_description": "Redirecting to Dashboard...",
+                "error_message": "There was an error logging in!",
+                "error_description": "Please try again later."
+            }
+        }
+    },
+    "Register": {
+        "Information_block": {
+            "button_back_label": "Return",
+            "greeting_label": "Welcome!",
+            "title_label": "Join the Academy",
+            "message": {
+                "label_1": "Take the first step in your training.",
+                "label_2": "Connect to new learning opportunities.",
+                "label_3": "Learn, grow, and transform your professional future.",
+                "label_4": "Your future starts here!"
+            }
+        },
+        "Form_block": {
+            "labels": {
+                "login_label": "Log in",
+                "question_label": "Already have an account?"
+            },
+            "inputs": {
+                "name": {
+                    "label": "Names",
+                    "placeholder": "Enter your first name"
+                },
+                "surname": {
+                    "label": "Surnames",
+                    "placeholder": "Enter your last name"
+                },
+                "email": {
+                    "label": "Email",
+                    "placeholder": "Enter your email"
+                },
+                "phone": {
+                    "label": "Phone",
+                    "placeholder": "Enter your phone number"
+                },
+                "dof": {
+                    "label": "Date of Birth",
+                    "placeholder": "Select a date"
+                },
+                "country": {
+                    "label": "Country",
+                    "placeholder": "Select your country",
+                    "placeholder_state": "Select your state"
+                },
+                "password": {
+                    "label": "Password",
+                    "placeholder": "Enter your password"
+                },
+                "confirm_password": {
+                    "label": "Confirm Password",
+                    "placeholder": "Confirm your password"
+                },
+                "terms": {
+                    "label": "I accept the",
+                    "terms_link": "Terms of Service",
+                    "and": "and",
+                    "privacy_link": "Privacy Policy."
+                },
+                "button_register_label": "Register",
+                "loading_register_label": "Registering ...",
+                "option_label": "Or continue with"
+            }
+        },
+        "Validation": {
+            "name": {
+                "name_required": "Required field.",
+                "name_min_length": "Must be at least 2 characters.",
+                "name_max_length": "Must be less than 30 characters.",
+                "name_invalid": "Can only contain letters and spaces."
+            },
+            "surname": {
+                "surname_required": "Required field.",
+                "surname_min_length": "Must be at least 2 characters.",
+                "surname_max_length": "Must be less than 30 characters.",
+                "surname_invalid": "Can only contain letters and spaces."
+            },
+            "phone": {
+                "phone_required": "Required field.",
+                "phone_min_length": "Must contain at least 9 digits.",
+                "phone_max_length": "Must be less than 20 digits.",
+                "phone_invalid": "Can only contain numbers."
+            },
+            "email": {
+                "email_required": "Required field.",
+                "email_min_length": "Must be at least 2 characters.",
+                "email_length": "Maximum 255 characters.",
+                "email_invalid": "Invalid email."
+            },
+            "dof": {
+                "date_invalid": "Invalid date.",
+                "date_future": "Date cannot be in the future.",
+                "age_limit": "Must be over 12 years old."
+            },
+            "nationality": {
+                "nationality_required": "Country is required.",
+                "nationality_invalid": "Must select a country."
+            },
+            "password": {
+                "password_required": "Password is required.",
+                "password_minus": "Must contain at least one lowercase letter.",
+                "password_mayus": "Must contain at least one uppercase letter.",
+                "password_number": "Must contain at least one number.",
+                "password_special": "Must contain at least one special character.",
+                "password_length": "Must be at least 8 characters.",
+                "password_mismatch": "Passwords do not match."
+            },
+            "terms": {
+                "terms_required": "You must accept the Terms of Service and Privacy Policy to continue.",
+                "terms_invalid": "Campo obligatorio."
+            },
+            "toast": {
+                "success_message": "¡Registration completed!",
+                "success_description": "Sending verification email...",
+                "error_message": "¡There was an error creating the account!",
+                "error_description": "Please try again later."
+            }
+        }
+    },
+    "VerifyEmail": {
+        "labels": {
+            "title": "Verify your email",
+            "message": "A verification email has been sent to your inbox.",
+            "resend": {
+                "label": "Didn't receive the email?",
+                "button": "Resend verification email",
+                "loading": "Resending ..."
+            }
+        },
+        "toast": {
+            "success_message": "Verification email resent!",
+            "success_description": "Check your inbox.",
+            "error_message": "Failed to resend verification email!",
+            "error_description": "Please try again later."
+        }
+    },
+    "EmailVerified": {
+        "title": "Email verified!",
+        "message": "Your email has been verified successfully.",
+        "button_label": "Go to dashboard"
+    },
+    "ForgotPassword": {
+        "Form_block": {
+            "labels": {
+                "title": "Forgot my password",
+                "message": "Enter your email address.",
+                "button_label": "Send reset link",
+                "loading_label": "Sending reset link ..."
+            },
+            "inputs": {
+                "email": {
+                    "label": "Email",
+                    "placeholder": "Enter your email"
+                }
+            }
+        },
+        "Validation": {
+            "email": {
+                "email_required": "Required field.",
+                "email_length": "Maximum 255 characters.",
+                "email_invalid": "Invalid email."
+            },
+            "toast": {
+                "success_message": "if an account exists for this email, we've sent a password reset link.",
+                "success_description": "Check your inbox."
+            }
+        }
+    },
+    "ResetPassword": {
+        "Form_block": {
+            "labels": {
+                "title": "Reset password",
+                "message": "Enter your new password bellow.",
+                "button_label": "Reset password",
+                "loading_label": "Resetting password ..."
+            },
+            "inputs": {
+                "password": {
+                    "label": "New password",
+                    "placeholder": "Enter your password"
+                },
+                "repeat_password": {
+                    "label": "Confirm Password",
+                    "placeholder": "Confirm your password"
+                }
+            }
+        },
+        "Validation": {
+            "password": {
+                "password_required": "Password is required.",
+                "password_minus": "Must contain at least one lowercase letter.",
+                "password_mayus": "Must contain at least one uppercase letter.",
+                "password_number": "Must contain at least one number.",
+                "password_special": "Must contain at least one special character.",
+                "password_length": "Must be at least 8 characters.",
+                "password_mismatch": "Passwords do not match."
+            },
+            "toast": {
+                "success_message": "Password has been reset!",
+                "success_description": "You can now sign in."
+            }
+        }
+    }
+}

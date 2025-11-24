@@ -1,0 +1,276 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+// --------------------------------------------------------------------------------------
+model User {
+  id    String @id
+  email String
+
+  name       String      @db.Text
+  lastName   String?     @db.Text
+  image      String?     @db.Text
+  phone      String?
+  birthDate  DateTime?
+  country    String?     @db.Text
+  city       String?     @db.Text
+  linkedIn   String?     @db.Text
+  workStatus WorkStatus?
+
+  emailVerified    Boolean    @default(false)
+  role             Role       @default(USER)
+  status           UserStatus @default(ACTIVE)
+  isMinor          Boolean    @default(false)
+  termsAccepted    Boolean    @default(false)
+  profileCompleted Boolean    @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+
+  sessions        Session[]
+  accounts        Account[]
+  ownedPartners   Partner?         @relation("PartnerOwner")
+  partnerAdmins   PartnerAdmin[]
+  partnerStudents PartnerStudent[]
+  enrollments     Enrollment[]
+  mentorships     CourseMentor[]
+
+  @@unique([email])
+  @@map("user")
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime
+  token     String
+  ipAddress String?  @db.Text
+  userAgent String?  @db.Text
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([token])
+  @@map("session")
+}
+
+model Account {
+  id         String @id
+  accountId  String @db.Text
+  providerId String @db.Text
+
+  accessToken           String?   @db.Text
+  refreshToken          String?   @db.Text
+  idToken               String?   @db.Text
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?   @db.Text
+
+  password String? @db.Text
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("account")
+}
+
+model Verification {
+  id         String   @id
+  identifier String   @db.Text
+  value      String   @db.Text
+  expiresAt  DateTime
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+
+  @@map("verification")
+}
+
+model Partner {
+  id           String  @id
+  name         String  @db.Text
+  description  String? @db.Text
+  logo         String? @db.Text
+  website      String? @db.Text
+  contactEmail String? @db.Text
+
+  adminLimit Int           @default(1)
+  status     PartnerStatus @default(ACTIVE)
+
+  adminLimitUpdatedBy String?
+  adminLimitUpdatedAt DateTime?
+  previousAdminLimit  Int?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  ownerId String @unique
+  owner   User   @relation("PartnerOwner", fields: [ownerId], references: [id])
+
+  admins   PartnerAdmin[]
+  students PartnerStudent[]
+
+  courses Course[]
+
+  @@map("partner")
+}
+
+model PartnerAdmin {
+  id String @id
+
+  userId    String
+  partnerId String
+  user      User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  partner   Partner @relation(fields: [partnerId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+
+  @@unique([userId, partnerId])
+  @@map("partner_admin")
+}
+
+model PartnerStudent {
+  id String @id
+
+  userId    String
+  partnerId String
+  user      User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  partner   Partner @relation(fields: [partnerId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+
+  @@unique([userId, partnerId])
+  @@map("partner_student")
+}
+
+model Course {
+  id             String     @id
+  moodleCourseId Int        @unique
+  courseType     CourseType @default(PUBLIC)
+  image          String?    @db.Text
+
+  startDate DateTime?
+  endDate   DateTime?
+
+  partnerId        String?
+  originalCourseId String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  partner        Partner? @relation(fields: [partnerId], references: [id])
+  originalCourse Course?  @relation("CourseClone", fields: [originalCourseId], references: [id])
+  clonedCourses  Course[] @relation("CourseClone")
+
+  enrollments          Enrollment[]
+  mentors              CourseMentor[]
+  mentorRequirements   CourseMentorRequirement[]
+  requiredForMentoring CourseMentorRequirement[] @relation("RequiredForMentoring")
+
+  @@index([partnerId])
+  @@index([courseType])
+  @@index([originalCourseId])
+  @@map("course")
+}
+
+model Enrollment {
+  id                 String           @id
+  userId             String
+  courseId           String
+  status             EnrollmentStatus @default(ENROLLED)
+  progressPercentage Int              @default(0)
+  startedAt          DateTime?
+  completedAt        DateTime?
+  createdAt          DateTime         @default(now())
+  updatedAt          DateTime         @updatedAt
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, courseId])
+  @@index([courseId])
+  @@index([userId])
+  @@index([status])
+  @@map("enrollment")
+}
+
+model CourseMentor {
+  id        String   @id
+  userId    String
+  courseId  String
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course    Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, courseId])
+  @@index([courseId])
+  @@index([userId])
+  @@map("course_mentor")
+}
+
+model CourseMentorRequirement {
+  id               String @id
+  courseId         String
+  requiredCourseId String
+  course           Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  requiredCourse   Course @relation("RequiredForMentoring", fields: [requiredCourseId], references: [id], onDelete: Cascade)
+
+  @@unique([courseId, requiredCourseId])
+  @@map("course_mentor_requirement")
+}
+
+// --------------------------------------------------------------------------------------
+enum Role {
+  USER
+  PLATFORM_ADMIN
+}
+
+enum UserStatus {
+  ACTIVE
+  INACTIVE
+  SUSPENDED
+  BANNED
+}
+
+enum WorkStatus {
+  full
+  part
+  freelance
+  unemployed
+}
+
+enum PartnerStatus {
+  ACTIVE
+  ARCHIVED
+  SUSPENDED
+}
+
+enum EnrollmentStatus {
+  ENROLLED
+  COMPLETED
+  DROPPED_OUT
+  SUSPENDED
+}
+
+enum CourseType {
+  PUBLIC
+  PARTNER
+  RENTED
+}
